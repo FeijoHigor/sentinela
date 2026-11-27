@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SENTINELA · Monitor de vibração · UniSENAI</title>
+<meta name="description" content="SENTINELA: protótipo de monitoramento de vibração em motores elétricos com Arduino, MPU-6050 e LCD. Projeto Integrador do CST em Automação Industrial, UniSENAI.">
+<meta name="theme-color" content="#7a0710">
+<meta property="og:title" content="SENTINELA · Monitor de vibração">
+<meta property="og:description" content="Veja o protótipo funcionando. Projeto Integrador · CST Automação Industrial · UniSENAI.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <svg class="gear gear-a" viewBox="0 0 200 200"><use href="#gear"/></svg>
+  <svg class="gear gear-b" viewBox="0 0 200 200"><use href="#gear"/></svg>
+  <span class="streak s1"></span><span class="streak s2"></span><span class="streak s3"></span>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="gear" fill="currentColor" fill-rule="evenodd" d="M88 6h24l4 22a74 74 0 0 1 18 7l18-13 17 17-13 18a74 74 0 0 1 7 18l22 4v24l-22 4a74 74 0 0 1-7 18l13 18-17 17-18-13a74 74 0 0 1-18 7l-4 22H88l-4-22a74 74 0 0 1-18-7l-18 13-17-17 13-18a74 74 0 0 1-7-18l-22-4V88l22-4a74 74 0 0 1 7-18L31 48l17-17 18 13a74 74 0 0 1 18-7zM100 58a42 42 0 1 0 0 84 42 42 0 1 0 0-84z"/>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#topo" aria-label="UniSENAI, início">
+    <img src="assets/unisenai.png" alt="UniSENAI" width="325" height="77">
+  </a>
+  <div class="topbar-line">
+    <span class="tag">Automação Industrial</span>
+  </div>
+  <div class="slashes" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<main id="topo">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Projeto Integrador · 2026/2</p>
+      <h1 class="title">
+        <span class="t-line">Sentinela</span>
+      </h1>
+    </div>
+
+    <figure class="player" id="player">
+      <div class="player-box">
+      <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+      <div class="player-frame" id="playerFrame">
+        <!-- preenchido pelo app.js: vídeo, YouTube ou o "vídeo em breve" -->
+        <div class="player-soon" id="playerSoon">
+          <div class="lcd lcd-hero" data-lcd="demo" role="img" aria-label="Tela LCD 16x2 do protótipo mostrando as barras de vibração X, Y e Z"></div>
+          <p class="soon-tag"><span class="rec"></span>Vídeo do protótipo em breve</p>
+        </div>
+      </div>
+      <button class="unmute" id="unmute" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Ativar som
+      </button>
+      </div>
+      <figcaption><span class="dot"></span>Protótipo em funcionamento · Arduino Uno + MPU-6050 + LCD 16x2</figcaption>
+    </figure>
+
+    <div class="hero-meta">
+      <p class="subtitle">Monitor de <em>vibração</em> para motores elétricos</p>
+      <p class="lede">Um sensor preso na carcaça do motor mede a vibração nos três eixos e mostra o resultado em tempo real. O motor começa a vibrar diferente bem antes de quebrar, e o SENTINELA serve para perceber isso a tempo.</p>
+      <dl>
+        <div><dt>Integrantes</dt><dd>Felipe Batalha<br>Higor Feijó<br>Thiago Castanha<br>Samuel Oliveira</dd></div>
+        <div><dt>Instituição</dt><dd>UniSENAI<br><span class="muted">CST em Automação Industrial · 1AI</span></dd></div>
+      </dl>
+      <a class="scroll-cue" href="#problema">Conheça o projeto <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <svg class="hero-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path id="waveX" class="wave wave-x"/>
+      <path id="waveY" class="wave wave-y"/>
+      <path id="waveZ" class="wave wave-z"/>
+    </svg>
+  </section>
+
+  <!-- ================= 01 PROBLEMA ================= -->
+  <section class="sec" id="problema">
+    <header class="sec-head reveal">
+      <p class="kicker">O problema</p>
+      <h2>Motor que vibra <span class="red">avisa antes</span></h2>
+      <p class="sec-lede">Em pequenas e médias indústrias, a manutenção ainda é feita quando a máquina quebra ou em datas fixas. Uma parada que ninguém esperava custa produção e encurta a vida dos equipamentos.</p>
+      <span class="sec-num">01 / 07</span>
+    </header>
+
+    <div class="cards three">
+      <article class="card reveal">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3zm0 6v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Parada sem aviso</h3></div>
+        <p>Desbalanceamento, folga e desalinhamento começam pequenos. Sem medir, só aparecem quando o rolamento já foi.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 3-9 2 3h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Vibração é sintoma</h3></div>
+        <p>Cada defeito deixa uma marca: o desbalanceamento vibra em 1× a rotação, a folga em 2×. Medir a vibração é olhar o estado real do motor.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>Custo baixo</h3></div>
+        <p>A ideia é monitorar com peças de prateleira, que uma pequena empresa consegue pagar, em vez de um analisador industrial caro.</p>
+      </article>
+    </div>
+    <p class="note reveal">Ligado à demanda da indústria <strong>“Sistema de Manutenção Preditiva com IoT para Componentes Rotativos”</strong>, cadastrada na plataforma SAGA SENAI de Inovação.</p>
+  </section>
+
+  <!-- ================= 02 COMO FUNCIONA ================= -->
+  <section class="sec" id="funciona">
+    <header class="sec-head reveal">
+      <p class="kicker">Como funciona</p>
+      <h2>Do motor <span class="red">até a tela</span></h2>
+      <span class="sec-num">02 / 07</span>
+    </header>
+
+    <ol class="flow">
+      <li class="step reveal">
+        <span class="step-n">1</span>
+        <h3>O motor vibra</h3>
+        <p>O sensor fica direto na carcaça, sobre o mancal dianteiro, para sentir a vibração sem amortecer nada no caminho.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n">2</span>
+        <h3>O MPU-6050 mede</h3>
+        <p>Acelerômetro de 3 eixos, faixa de ±2 g, lido <b class="mono">1000×</b> por segundo com filtro em <b class="mono">260 Hz</b> para não perder vibração rápida.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n">3</span>
+        <h3>O Arduino separa</h3>
+        <p>Uma média lenta de cada eixo guarda a gravidade e a inclinação. O que sobra é só a vibração, em <b class="mono">mg</b>. Parado, a leitura é zero em qualquer posição.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n">4</span>
+        <h3>O LCD mostra</h3>
+        <p>Cada eixo vira uma barra que cresce para os dois lados da letra, atualizada a cada <b class="mono">60 ms</b>. O Monitor Serial recebe os valores em mg.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= 03 SIMULADOR ================= -->
+  <section class="sec" id="tela">
+    <header class="sec-head reveal">
+      <p class="kicker">Experimente</p>
+      <h2>A tela <span class="red">do protótipo</span></h2>
+      <p class="sec-lede">Esta é uma réplica do LCD 16x2, desenhada ponto a ponto e com a mesma conta do código do Arduino. Escolha uma situação e veja como as barras reagem.</p>
+      <span class="sec-num">03 / 07</span>
+    </header>
+
+    <div class="sim reveal">
+      <div class="sim-device">
+        <div class="pcb">
+          <span class="pcb-hole h1"></span><span class="pcb-hole h2"></span><span class="pcb-hole h3"></span><span class="pcb-hole h4"></span>
+          <div class="lcd lcd-big" data-lcd="sim" role="img" aria-label="Simulação da tela LCD com as barras dos eixos X, Y e Z"></div>
+        </div>
+        <div class="readout" aria-live="polite">
+          <div><small>X</small><span id="mgX">0</span><i>mg</i></div>
+          <div><small>Y</small><span id="mgY">0</span><i>mg</i></div>
+          <div><small>Z</small><span id="mgZ">0</span><i>mg</i></div>
+        </div>
+      </div>
+
+      <div class="sim-panel">
+        <p class="panel-label">Situação do motor</p>
+        <div class="modes" role="radiogroup" aria-label="Situação do motor">
+          <button type="button" role="radio" data-mode="parado">Parado</button>
+          <button type="button" role="radio" data-mode="normal" aria-checked="true">Motor bom</button>
+          <button type="button" role="radio" data-mode="desbal">Desbalanceado</button>
+          <button type="button" role="radio" data-mode="batida">Uma batida</button>
+        </div>
+        <p class="mode-desc" id="modeDesc"></p>
+
+        <label class="slider">
+          <span>Intensidade <b class="mono" id="intOut">100%</b></span>
+          <input type="range" id="intensity" min="0" max="200" value="100" step="5">
+        </label>
+
+        <dl class="specs">
+          <div><dt>Fundo de escala</dt><dd class="mono">500 mg</dd></div>
+          <div><dt>Ruído ignorado</dt><dd class="mono">&lt; 15 mg</dd></div>
+          <div><dt>Níveis por lado</dt><dd class="mono">15</dd></div>
+          <div><dt>Retenção do pico</dt><dd class="mono">80% / 60 ms</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 HARDWARE ================= -->
+  <section class="sec" id="hardware">
+    <header class="sec-head reveal">
+      <p class="kicker">Hardware</p>
+      <h2>O que tem <span class="red">dentro</span></h2>
+      <span class="sec-num">04 / 07</span>
+    </header>
+
+    <div class="hw">
+      <article class="part reveal">
+        <span class="part-tag">Cérebro</span>
+        <h3>Arduino Uno</h3>
+        <p>Lê o sensor pelo barramento I²C, tira a gravidade, calcula o pico de cada eixo e desenha as barras.</p>
+      </article>
+      <article class="part reveal">
+        <span class="part-tag">Sensor</span>
+        <h3>GY-521 · MPU-6050</h3>
+        <p>Acelerômetro e giroscópio de 3 eixos. No projeto usamos só o acelerômetro, em ±2 g (16 384 contagens por g).</p>
+      </article>
+      <article class="part reveal">
+        <span class="part-tag">Tela</span>
+        <h3>LCD 16x2 + PCF8574T</h3>
+        <p>O módulo I²C nas costas do LCD deixa a tela usar os mesmos dois fios do sensor. Caracteres próprios desenham as barras coluna por coluna.</p>
+      </article>
+      <article class="part reveal">
+        <span class="part-tag">Primeiro teste</span>
+        <h3>SW-420</h3>
+        <p>Sensor de vibração liga/desliga usado no começo para validar a montagem: cada batida gerava uma linha no Monitor Serial.</p>
+      </article>
+    </div>
+
+    <div class="wiring reveal">
+      <div class="wiring-head">
+        <h3>Ligação I²C</h3>
+        <p>Os dois módulos dividem o mesmo barramento. Cada um responde no seu endereço.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pino do módulo</th><th>Arduino</th><th>GY-521</th><th>LCD I²C</th></tr></thead>
+          <tbody>
+            <tr><td>VCC</td><td class="mono">5V</td><td>✓</td><td>✓</td></tr>
+            <tr><td>GND</td><td class="mono">GND</td><td>✓</td><td>✓</td></tr>
+            <tr><td>SDA (dados)</td><td class="mono">A4</td><td>✓</td><td>✓</td></tr>
+            <tr><td>SCL (clock)</td><td class="mono">A5</td><td>✓</td><td>✓</td></tr>
+            <tr class="addr"><td>Endereço</td><td></td><td class="mono">0x68</td><td class="mono">0x27</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 MECÂNICA ================= -->
+  <section class="sec" id="mecanica">
+    <header class="sec-head reveal">
+      <p class="kicker">Tecnologia mecânica</p>
+      <h2>Onde e como <span class="red">fixar</span></h2>
+      <p class="sec-lede">Um suporte comprido passa no cálculo de resistência, mas vibra sozinho. Aí o sensor mede o suporte, não o motor. Por isso o sensor vai preso direto na carcaça.</p>
+      <span class="sec-num">05 / 07</span>
+    </header>
+
+    <div class="mech">
+      <div class="fn reveal">
+        <p class="panel-label">Frequência natural do suporte <span class="muted">(aço 25 × 5 mm, 50 g)</span></p>
+        <div class="fn-row">
+          <div class="fn-label"><b>Balanço de 150 mm</b><span class="bad">dentro da faixa medida</span></div>
+          <div class="fn-bar"><span class="fn-fill bad" style="--w:8.9%"></span><span class="fn-val mono">153 Hz</span></div>
+        </div>
+        <div class="fn-row">
+          <div class="fn-label"><b>Direto na carcaça (30 mm)</b><span class="ok">longe da faixa medida</span></div>
+          <div class="fn-bar"><span class="fn-fill ok" style="--w:100%"></span><span class="fn-val mono">1712 Hz</span></div>
+        </div>
+        <p class="fn-foot">Regra prática: a frequência natural precisa ficar acima de 3× a maior frequência que queremos medir. f<sub>n</sub> = (1/2π)·√(k/m)</p>
+      </div>
+
+      <div class="box reveal">
+        <div class="box-draw" aria-hidden="true">
+          <svg viewBox="0 0 220 180">
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M40 60 L120 30 L190 60 L110 92 Z" class="lid"/>
+              <path d="M40 60 V120 L110 152 V92"/>
+              <path d="M110 152 L190 120 V60"/>
+              <circle cx="62" cy="61" r="4"/><circle cx="118" cy="40" r="4"/><circle cx="168" cy="61" r="4"/><circle cx="112" cy="82" r="4"/>
+              <path d="M150 112 a6 4 0 1 0 0.1 0" />
+            </g>
+            <g class="axes" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M115 61 L150 47" class="ax-x"/><path d="M115 61 L80 47" class="ax-y"/><path d="M115 61 V30" class="ax-z"/>
+            </g>
+            <g class="axl" font-family="JetBrains Mono" font-size="11" font-weight="700">
+              <text x="154" y="46">X</text><text x="68" y="46">Y</text><text x="119" y="26">Z</text>
+            </g>
+          </svg>
+        </div>
+        <h3>Caixa do sensor, impressa em 3D</h3>
+        <ul class="ticks">
+          <li><span class="mono">30 × 36 × 16 mm</span>, base + tampa com os eixos X/Y/Z gravados</li>
+          <li>4 parafusos <span class="mono">M3</span> com porca autotravante, que não afrouxa com a vibração</li>
+          <li>Fios soldados direto na placa: conector Dupont se solta quando o motor vibra</li>
+          <li>Impressão em PETG ou PLA com 100% de preenchimento, para a caixa não amortecer o sinal</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 REFERÊNCIA ================= -->
+  <section class="sec" id="norma">
+    <header class="sec-head reveal">
+      <p class="kicker">Fundamentos</p>
+      <h2>A conta <span class="red">por trás</span></h2>
+      <span class="sec-num">06 / 07</span>
+    </header>
+
+    <div class="math">
+      <div class="eq reveal">
+        <p class="panel-label">Modelo da vibração de desbalanceamento</p>
+        <p class="formula">a(t) = A · sen(ωt + φ)</p>
+        <div class="eq-grid">
+          <div><small>Rotação</small><b class="mono">1750 rpm</b></div>
+          <div><small>Frequência</small><b class="mono">29,17 Hz</b></div>
+          <div><small>ω = 2πf</small><b class="mono">183,3 rad/s</b></div>
+          <div><small>Velocidade</small><b class="mono">v = ∫a dt</b></div>
+        </div>
+        <p class="eq-foot">A velocidade é a integral da aceleração, e a norma usa o valor eficaz (RMS) dela. Numa senoide, RMS = pico / √2.</p>
+      </div>
+
+      <div class="iso reveal">
+        <p class="panel-label">Referência: ISO 10816-1 · máquinas até ~15 kW</p>
+        <div class="iso-bar">
+          <span class="z za" style="--w:8.9%"><b>A</b></span>
+          <span class="z zb" style="--w:13.6%"><b>B</b></span>
+          <span class="z zc" style="--w:33.75%"><b>C</b></span>
+          <span class="z zd" style="--w:43.75%"><b>D</b></span>
+        </div>
+        <div class="iso-scale mono"><span style="left:8.9%">0,71</span><span style="left:22.5%">1,8</span><span style="left:56.25%">4,5</span><span style="left:100%">mm/s</span></div>
+        <ul class="iso-legend">
+          <li><i class="za"></i>A · bom</li>
+          <li><i class="zb"></i>B · aceitável</li>
+          <li><i class="zc"></i>C · insatisfatório</li>
+          <li><i class="zd"></i>D · inaceitável</li>
+        </ul>
+        <p class="eq-foot">Hoje o protótipo mostra a aceleração em mg. Converter para velocidade RMS em mm/s e classificar nessas zonas é a próxima etapa. O limite C/D, por exemplo, é só <b class="mono">0,12 g</b> de pico a 29 Hz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 INTEGRAÇÃO + EQUIPE ================= -->
+  <section class="sec" id="equipe">
+    <header class="sec-head reveal">
+      <p class="kicker">Integração</p>
+      <h2>Cinco matérias, <span class="red">um projeto</span></h2>
+      <span class="sec-num">07 / 07</span>
+    </header>
+
+    <ul class="subjects">
+      <li class="reveal"><h3>Tecnologia Mecânica</h3><p>Ponto de instalação, material, fixação, frequência natural do suporte e CAD da caixa.</p></li>
+      <li class="reveal"><h3>Eletricidade e Análise de Circuitos</h3><p>Alimentação, divisores de tensão, balanço de potência e leitura das ligações.</p></li>
+      <li class="reveal"><h3>Dispositivos Semicondutores</h3><p>Sensores, LEDs, transistor como chave e uso do osciloscópio e do gerador de função.</p></li>
+      <li class="reveal"><h3>Cálculo Aplicado</h3><p>Função seno da vibração, derivada e integral entre aceleração, velocidade e deslocamento.</p></li>
+      <li class="reveal"><h3>Metodologia Científica</h3><p>Problema, hipótese, ensaios com repetição, calibração, relatório e banner.</p></li>
+    </ul>
+
+    <div class="team reveal">
+      <div class="team-names">
+        <p class="panel-label">Equipe</p>
+        <ul>
+          <li>Felipe Batalha</li>
+          <li>Higor Feijó</li>
+          <li>Thiago Castanha</li>
+          <li>Samuel Oliveira</li>
+        </ul>
+      </div>
+      <dl class="team-info">
+        <div><dt>Instituição</dt><dd>UniSENAI · Escola SENAI “Almirante Tamandaré”</dd></div>
+        <div><dt>Curso</dt><dd>Curso Superior de Tecnologia em Automação Industrial</dd></div>
+        <div><dt>Turma</dt><dd>1AI · 2º semestre de 2026</dd></div>
+        <div><dt>Orientador</dt><dd>NOME DO ORIENTADOR</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>Sentinela · Unisenai</span>
+  <span class="foot-line"></span>
+  <a href="#topo">Voltar ao vídeo ↑</a>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
