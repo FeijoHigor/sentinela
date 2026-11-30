@@ -164,11 +164,11 @@ class LCD {
 // Gera a "vibração" (desvio em mg) de cada eixo, amostrada a 1 kHz,
 // e aplica o mesmo tratamento do loop() do Arduino.
 const FUNDO_ESCALA_MG = 500, RUIDO_MG = 15, DECAIMENTO = 0.8, INTERVALO_MS = 60;
-const F_ROT = 1750 / 60; // 29,17 Hz
+const F_ROT = 500 / 60; // 8,33 Hz, motor de 500 rpm (o mesmo do banner)
 
 const MODES = {
   parado: { amp: [0, 0, 0], h2: 0, desc: "Motor desligado. Sobra só o ruído do sensor, que fica abaixo de 15 mg e é descartado: barras vazias." },
-  normal: { amp: [70, 55, 30], h2: 0.15, desc: "Motor saudável girando a 1750 rpm. Vibração pequena em 29 Hz: as barras mal saem do lugar." },
+  normal: { amp: [70, 55, 30], h2: 0.15, desc: "Motor saudável girando a 500 rpm. Vibração pequena em 8,33 Hz: as barras mal saem do lugar." },
   desbal: { amp: [340, 270, 110], h2: 0.25, wobble: true, desc: "Massa presa fora do centro do eixo. A vibração em 1× a rotação cresce e as barras de X e Y quase enchem." },
   batida: { amp: [70, 55, 30], h2: 0.15, hit: true, desc: "Uma pancada isolada na carcaça. A barra pula e cai aos poucos, porque o pico perde 20% a cada atualização." },
 };
