@@ -62,7 +62,7 @@
           Ativar som
         </button>
       </div>
-      <figcaption><span class="dot"></span>Protótipo em bancada · Arduino Uno + GY-521 (MPU-6050) + LCD 16x2</figcaption>
+      <figcaption><span class="dot"></span>Protótipo em ensaio num motor real do laboratório · Arduino Uno + GY-521 (MPU-6050) + LCD 16x2</figcaption>
     </figure>
 
     <div class="hero-meta">
@@ -154,7 +154,7 @@
     <header class="sec-head reveal">
       <p class="kicker">Experimente</p>
       <h2>A tela <span class="red">do protótipo</span></h2>
-      <p class="sec-lede">Esta é uma réplica do LCD 16x2, desenhada ponto a ponto e com a mesma conta do código do Arduino, para um motor de 500 rpm. Escolha uma situação e veja como as barras reagem.</p>
+      <p class="sec-lede">Esta é uma réplica do LCD 16x2, desenhada ponto a ponto e com a mesma conta do código do Arduino. A vibração simulada usa o motor de exemplo de 500 rpm, o mesmo do banner (a rotação de um motor de verdade costuma ser bem maior, veja a aba Cálculo). Escolha uma situação e veja como as barras reagem.</p>
       <span class="sec-num">03 / 06</span>
     </header>
 
@@ -222,17 +222,39 @@
           <ul class="chips"><li>Ciência dos materiais</li><li>Processos de obtenção</li><li>Propriedades e esforços</li><li>Elementos de fixação</li><li>Vedação</li><li>CAD</li></ul>
         </div>
 
-        <div class="block">
+        <div class="split-key">
+          <div class="sk sk-proto"><span class="dec-tag">Protótipo · feito</span><p>O que construímos para testar a ideia: caixas de <b>PLA</b> impressas em 3D. Serve para o ensaio em laboratório, não para ficar no motor.</p><a href="#mec-proto">Ver o protótipo ↓</a></div>
+          <div class="sk sk-real"><span class="dec-tag">Produto real · proposta</span><p>Como o SENTINELA deveria ser fabricado para ficar instalado num motor de fábrica: caixa de <b>alumínio</b> e base de <b>aço</b>.</p><a href="#mec-real">Ver o produto real ↓</a></div>
+        </div>
+
+        <!-- ===== PROTÓTIPO ===== -->
+        <div class="block side-proto" id="mec-proto">
           <div class="block-head">
             <span class="block-n">A</span>
-            <div><h4>Escolha do material</h4><p>Para a apresentação, as caixas são impressas em 3D. Isso só serve para o protótipo existir. No motor real, a caixa e a base precisam de outro material. Compare abaixo.</p></div>
+            <div><span class="dec-tag">Protótipo · feito</span><h4>Caixas impressas em PLA</h4><p>Todas as peças plásticas do protótipo foram impressas em <b>PLA</b> por manufatura aditiva (FDM): a impressora derrete o filamento e deposita a peça camada por camada, sem precisar de molde. É barato, rápido e permite corrigir o desenho de um dia para o outro.</p></div>
+          </div>
+          <div class="cols3">
+            <div class="mini"><h5>Caixa do sensor</h5><p>Modelada em CAD paramétrico: <span class="mono">30 × 36 × 16 mm</span>, com 4 furos M3 (<span class="mono">23 × 29 mm</span>) e os eixos X, Y e Z gravados na tampa para saber a direção de cada leitura.</p></div>
+            <div class="mini"><h5>Caixa da base</h5><p>Guarda o Arduino e o LCD. É uma cunha de <span class="mono">109 × 100 × 84 mm</span> que deixa a tela inclinada para leitura. O modelo tem checagem de colisão entre as peças antes de imprimir.</p></div>
+            <div class="mini"><h5>Montagem</h5><p>Placa presa por parafusos M3 e fios soldados direto na GY-521, sem conector Dupont, que se solta com a vibração.</p></div>
+          </div>
+          <div class="pla-why">
+            <div><b>Por que PLA serve aqui</b><p>Fácil de imprimir, barato e bom para testar o encaixe da placa, dos parafusos e do cabo durante ensaios curtos.</p></div>
+            <div><b>Por que PLA não serve no motor</b><p>Amolece por volta de 55–60 °C, que é a faixa que a carcaça de um motor atinge em funcionamento. Também é pouco rígido, perde resistência entre as camadas e não blinda o circuito contra a interferência do motor.</p></div>
+          </div>
+        </div>
+
+        <!-- ===== PRODUTO REAL ===== -->
+        <div class="block side-real" id="mec-real">
+          <div class="block-head">
+            <span class="block-n">B</span>
+            <div><span class="dec-tag">Produto real · proposta</span><h4>Escolha do material</h4><p>Para ficar instalado no motor, a caixa e a base precisam aguentar calor, óleo e vibração por anos. Compare o PLA do protótipo com os dois metais propostos.</p></div>
           </div>
           <div class="matbox">
             <div class="mat-pick" role="radiogroup" aria-label="Material">
-              <button type="button" role="radio" data-mat="pla" aria-checked="true"><b>PLA</b><small>impressão 3D</small></button>
-              <button type="button" role="radio" data-mat="petg"><b>PETG</b><small>impressão 3D</small></button>
-              <button type="button" role="radio" data-mat="al"><b>Alumínio 6061</b><small>anodizado</small></button>
-              <button type="button" role="radio" data-mat="aco"><b>Aço 1020</b><small>usinado</small></button>
+              <button type="button" role="radio" data-mat="pla" aria-checked="true"><b>PLA</b><small>protótipo · impressão 3D</small></button>
+              <button type="button" role="radio" data-mat="al"><b>Alumínio 6061</b><small>real · caixa anodizada</small></button>
+              <button type="button" role="radio" data-mat="aco"><b>Aço 1020</b><small>real · base usinada</small></button>
             </div>
             <div class="mat-props" id="matProps">
               <div class="prop" data-prop="E"><span class="p-name">Rigidez (módulo de elasticidade)</span><span class="p-bar"><i></i></span><b class="p-val mono"></b></div>
@@ -246,27 +268,102 @@
           <p class="fine">Valores aproximados, de tabelas de fornecedores. A marca vermelha na temperatura indica a faixa que a carcaça de um motor pode atingir em funcionamento (~60–80 °C).</p>
 
           <div class="decision">
-            <div class="dec dec-proto"><span class="dec-tag">No protótipo</span><h5>PLA / PETG impresso em 3D</h5><p>Barato e rápido de fabricar (manufatura aditiva), bom para testar o encaixe da placa, dos parafusos e do cabo. Impresso com 100% de preenchimento para não amortecer a vibração.</p></div>
-            <div class="dec dec-real"><span class="dec-tag">No motor real</span><h5>Caixa de alumínio anodizado + base de aço</h5><p>O alumínio é leve, não é magnético, aguenta o calor do motor, conduz bem calor e blinda o circuito contra a interferência do motor. A anodização protege contra corrosão. A base de aço, curta e grossa, é rígida e não vibra sozinha.</p></div>
+            <div class="dec dec-real"><span class="dec-tag">Caixa do sensor</span><h5>Alumínio 6061 anodizado</h5><p>Leve, não magnético, aguenta o calor do motor, conduz bem calor e blinda o circuito contra a interferência elétrica do motor. A anodização cria uma camada de óxido que protege contra corrosão.</p></div>
+            <div class="dec dec-real"><span class="dec-tag">Base de fixação</span><h5>Aço 1020 usinado</h5><p>O mais rígido dos três. Curta e grossa, a base não vibra sozinha e passa a vibração do motor direto para o sensor. Recebe zincagem ou pintura contra ferrugem.</p></div>
+          </div>
+
+          <div class="cols3 proc">
+            <div class="mini"><h5>Obtenção do alumínio</h5><p>Vem da bauxita: beneficiamento, alumina e redução eletrolítica. A caixa sai de um perfil extrudado ou de um bloco fresado e depois é anodizada.</p></div>
+            <div class="mini"><h5>Obtenção do aço</h5><p>Liga de ferro e carbono, do alto-forno e da aciaria. A base sai de uma barra chata cortada, furada, roscada e com a face de baixo fresada plana.</p></div>
+            <div class="mini"><h5>Comparação com o PLA</h5><p>O PLA é um polímero termoplástico: derrete e solidifica de novo. Ótimo para a impressora, ruim perto de uma carcaça quente.</p></div>
           </div>
         </div>
 
-        <div class="block">
-          <div class="block-head">
-            <span class="block-n">B</span>
-            <div><h4>Processo de obtenção</h4><p>Saber como o material é produzido explica o custo, as limitações de forma e o acabamento possível.</p></div>
-          </div>
-          <div class="cols3">
-            <div class="mini"><h5>Alumínio</h5><p>Vem da bauxita: beneficiamento, alumina e redução eletrolítica. Depois é extrudado ou usinado e recebe anodização, um tratamento de superfície contra a corrosão.</p></div>
-            <div class="mini"><h5>Aço</h5><p>Liga de ferro e carbono. A base sai de uma barra cortada e usinada, com a face de baixo plana para assentar na carcaça.</p></div>
-            <div class="mini"><h5>PLA / PETG</h5><p>Polímeros termoplásticos. A impressora derrete o filamento e deposita camada por camada (FDM). Não precisa de molde, mas a peça perde resistência entre as camadas.</p></div>
-          </div>
-        </div>
-
-        <div class="block">
+        <div class="block side-real">
           <div class="block-head">
             <span class="block-n">C</span>
-            <div><h4>Esforços no suporte</h4><p>O caminho da Aula 3: massa → força → distância → momento → tensão → decisão. Conjunto sensor + caixa com cerca de 50 g, barra de aço 25 × 5 mm.</p></div>
+            <div><span class="dec-tag">Produto real · proposta</span><h4>Como fica o suporte no motor</h4><p>O sensor vai preso direto na carcaça, sobre o mancal dianteiro (lado do acoplamento), que é onde os defeitos de rolamento, desalinhamento e desbalanceamento aparecem primeiro. Veja a montagem explodida, de baixo para cima.</p></div>
+          </div>
+          <div class="mount">
+            <div class="mount-draw">
+              <svg viewBox="-60 0 720 430" role="img" aria-label="Vista explodida do suporte real: carcaça do motor, epóxi, base de aço, parafusos, caixa de alumínio com a GY-521, junta, tampa, prensa-cabo e cabo até a unidade do display">
+                <g class="md-lead">
+                  <path d="M232 132 H180"/><path d="M232 152 H180"/><path d="M240 200 H180"/><path d="M252 222 H180"/>
+                  <path d="M262 272 H180"/><path d="M252 302 H180"/><path d="M252 334 H180"/><path d="M200 380 H180"/>
+                </g>
+                <g class="md-lbl">
+                  <text x="174" y="128" text-anchor="end">tampa de alumínio</text><text x="174" y="142" text-anchor="end" class="s">4 parafusos M3</text>
+                  <text x="174" y="157" text-anchor="end">junta de NBR</text>
+                  <text x="174" y="198" text-anchor="end">caixa de alumínio</text><text x="174" y="212" text-anchor="end" class="s">40 × 30 × 20 mm, parede 2 mm</text>
+                  <text x="174" y="232" text-anchor="end" class="s">GY-521 em espaçadores</text>
+                  <text x="174" y="270" text-anchor="end">parafusos M3</text><text x="174" y="284" text-anchor="end" class="s">porca autotravante + arruela</text>
+                  <text x="174" y="300" text-anchor="end">base de aço 1020</text><text x="174" y="314" text-anchor="end" class="s">40 × 30 × 5 mm, face plana</text>
+                  <text x="174" y="338" text-anchor="end">epóxi bicomponente</text><text x="174" y="352" text-anchor="end" class="s">ou parafuso da carcaça</text>
+                  <text x="174" y="384" text-anchor="end">carcaça, sobre o mancal</text>
+                </g>
+                <!-- carcaça -->
+                <path class="md-motor" d="M190 430 V372 Q330 352 470 372 V430 Z"/>
+                <g class="md-fin"><path d="M215 390 V430"/><path d="M245 384 V430"/><path d="M415 384 V430"/><path d="M445 390 V430"/></g>
+                <path class="md-spot" d="M262 364 H398"/>
+                <!-- epóxi -->
+                <rect class="md-epoxy" x="262" y="330" width="136" height="7" rx="2"/>
+                <!-- base de aço -->
+                <rect class="md-steel" x="262" y="292" width="136" height="20" rx="2"/>
+                <!-- parafusos base-caixa -->
+                <g class="md-screw"><path d="M282 250 V300"/><path d="M378 250 V300"/><rect x="275" y="243" width="14" height="6"/><rect x="371" y="243" width="14" height="6"/></g>
+                <!-- caixa -->
+                <path class="md-al" d="M252 176 V258 H408 V176 H402 V252 H258 V176 Z"/>
+                <rect class="md-pcb" x="276" y="218" width="108" height="7" rx="1"/>
+                <rect class="md-chip" x="318" y="210" width="24" height="8" rx="1"/>
+                <g class="md-screw"><path d="M290 225 V252"/><path d="M370 225 V252"/></g>
+                <!-- junta e tampa -->
+                <rect class="md-gasket" x="252" y="150" width="156" height="5" rx="2"/>
+                <rect class="md-al" x="252" y="124" width="156" height="14" rx="2"/>
+                <g class="md-screw"><path d="M262 110 V124"/><path d="M398 110 V124"/><rect x="256" y="104" width="12" height="6"/><rect x="392" y="104" width="12" height="6"/></g>
+                <!-- prensa-cabo, cabo e unidade -->
+                <rect class="md-gland" x="408" y="196" width="22" height="20" rx="3"/>
+                <path class="md-cable" d="M430 206 C470 206 476 160 500 140 S548 100 548 86"/>
+                <rect class="md-clamp" x="486" y="146" width="12" height="16" rx="2" transform="rotate(-40 492 154)"/>
+                <rect class="md-unit" x="510" y="24" width="130" height="62" rx="8"/>
+                <rect class="md-unit-scr" x="524" y="38" width="102" height="30" rx="3"/>
+                <g class="md-lbl">
+                  <text x="575" y="108" text-anchor="middle">Arduino + LCD</text><text x="575" y="122" text-anchor="middle" class="s">fora do motor</text>
+                  <text x="440" y="236">prensa-cabo</text>
+                  <text x="508" y="178">cabo blindado</text><text x="508" y="192" class="s">preso com abraçadeira</text>
+                </g>
+                <!-- direção -->
+                <g class="md-dir"><path d="M520 300 V370" marker-end="url(#mdArrow)"/><text x="530" y="336">radial</text><circle cx="596" cy="340" r="9"/><circle cx="596" cy="340" r="2.5" class="f"/><text x="582" y="366">axial</text></g>
+                <defs><marker id="mdArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+              </svg>
+            </div>
+            <ol class="mount-steps">
+              <li><b>Preparar o ponto.</b> Na carcaça, sobre o mancal dianteiro, limpar a tinta e deixar uma área plana do tamanho da base. O contato tem de ser metal com metal, sem nada mole no caminho.</li>
+              <li><b>Fixar a base de aço.</b> Placa de <span class="mono">40 × 30 × 5 mm</span> com a face de baixo fresada plana. Ela é colada com epóxi bicomponente (não precisa furar o motor) ou presa por um parafuso que a carcaça já tem.</li>
+              <li><b>Orientar os eixos.</b> A caixa é posicionada para que um eixo do sensor fique na direção radial horizontal, outro na radial vertical e o terceiro na axial, as três direções que a ISO 20816-1 usa para medir no mancal.</li>
+              <li><b>Prender a caixa na base.</b> Parafusos M3 com porca autotravante e arruela. A porca comum afrouxa com a vibração, e a arruela distribui a pressão do aperto.</li>
+              <li><b>Fechar e vedar.</b> GY-521 em espaçadores dentro da caixa de alumínio (<span class="mono">40 × 30 × 20 mm</span>, parede de 2 mm). Junta de borracha nitrílica (NBR, resiste a óleo) entre a caixa e a tampa, e prensa-cabo no furo de 6 mm por onde o cabo sai.</li>
+              <li><b>Passar o cabo.</b> Cabo blindado de 4 vias, preso com abraçadeira perto da caixa para não balançar e bater no sensor. A unidade com Arduino e LCD fica fora do motor, longe do calor. O I²C foi feito para distâncias curtas, então o cabo precisa ser curto (da ordem de 1 m) ou levar um extensor de I²C.</li>
+            </ol>
+          </div>
+          <div class="table-wrap dark vs">
+            <table class="calc">
+              <thead><tr><th>Item</th><th>Protótipo (feito)</th><th>Produto real (proposta)</th></tr></thead>
+              <tbody>
+                <tr><td>Caixa do sensor</td><td>PLA impresso, 30 × 36 × 16 mm</td><td>Alumínio 6061 anodizado, 40 × 30 × 20 mm</td></tr>
+                <tr><td>Fixação no motor</td><td>Provisória, só para os ensaios</td><td>Base de aço 1020 colada com epóxi ou parafusada</td></tr>
+                <tr><td>Caixa com Arduino e LCD</td><td>Cunha de PLA impressa, 109 × 100 × 84 mm</td><td>Caixa metálica fora do motor, no painel ou na estrutura</td></tr>
+                <tr><td>Vedação</td><td>Não tem</td><td>Junta de NBR + prensa-cabo</td></tr>
+                <tr><td>Cabo</td><td>Fios soldados na placa</td><td>Cabo blindado de 4 vias, com abraçadeira</td></tr>
+                <tr><td>Parafusos</td><td>M3</td><td>M3 com porca autotravante e arruela</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="block side-real">
+          <div class="block-head">
+            <span class="block-n">D</span>
+            <div><span class="dec-tag">Produto real · proposta</span><h4>Esforços no suporte</h4><p>Por que a base é curta e o sensor fica colado na carcaça. O caminho da Aula 3: massa → força → distância → momento → tensão → decisão. Conjunto sensor + caixa com cerca de 50 g, barra de aço 25 × 5 mm.</p></div>
           </div>
           <div class="table-wrap dark">
             <table class="calc">
@@ -290,40 +387,7 @@
               <div class="fn-bar"><span class="fn-fill ok" style="--w:100%"></span><span class="fn-val mono">1712 Hz</span></div>
             </div>
           </div>
-          <p class="fine">As duas opções passam na resistência (σ muito abaixo de 80 MPa admissíveis). Mas o suporte longo tem frequência natural dentro da faixa que o sensor lê, que vai até 260 Hz. Ele vibraria sozinho, e o sensor mediria o suporte em vez do motor. Por isso o sensor vai direto na carcaça.</p>
-        </div>
-
-        <div class="block">
-          <div class="block-head">
-            <span class="block-n">D</span>
-            <div><h4>Fixação, vedação e CAD</h4><p>Escolhas das aulas de elementos de máquina e da modelagem das caixas.</p></div>
-          </div>
-          <div class="cad">
-            <div class="box-draw" aria-hidden="true">
-              <svg viewBox="0 0 220 180">
-                <g fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M40 60 L120 30 L190 60 L110 92 Z" class="lid"/>
-                  <path d="M40 60 V120 L110 152 V92"/>
-                  <path d="M110 152 L190 120 V60"/>
-                  <circle cx="62" cy="61" r="4"/><circle cx="118" cy="40" r="4"/><circle cx="168" cy="61" r="4"/><circle cx="112" cy="82" r="4"/>
-                  <path d="M150 112 a6 4 0 1 0 0.1 0"/>
-                </g>
-                <g stroke-width="2" fill="none" stroke-linecap="round">
-                  <path d="M115 61 L150 47" class="ax-x"/><path d="M115 61 L80 47" class="ax-y"/><path d="M115 61 V30" class="ax-z"/>
-                </g>
-                <g class="axl" font-family="JetBrains Mono" font-size="11" font-weight="700">
-                  <text x="154" y="46">X</text><text x="68" y="46">Y</text><text x="119" y="26">Z</text>
-                </g>
-              </svg>
-            </div>
-            <ul class="ticks">
-              <li><b>Parafusos M3 + porca autotravante + arruela.</b> A porca comum afrouxa com a vibração. A arruela distribui a pressão do aperto.</li>
-              <li><b>Fios soldados na placa.</b> O conector Dupont se solta quando o motor vibra.</li>
-              <li><b>Prensa-cabo e junta de vedação.</b> Impedem a entrada de poeira e óleo na caixa.</li>
-              <li><b>Cabo preso com abraçadeira</b> perto da caixa, para não balançar e bater no sensor.</li>
-              <li><b>CAD paramétrico:</b> caixa do sensor de <span class="mono">30 × 36 × 16 mm</span> com 4 furos M3 (23 × 29 mm) e os eixos X/Y/Z gravados na tampa. A caixa da base (Arduino + LCD) é uma cunha de <span class="mono">109 × 100 × 84 mm</span>, com checagem de colisão entre as peças.</li>
-            </ul>
-          </div>
+          <p class="fine">As duas opções passam na resistência (σ muito abaixo de 80 MPa admissíveis). Mas o suporte longo tem frequência natural dentro da faixa que o sensor lê, que vai até 260 Hz. Ele vibraria sozinho, e o sensor mediria o suporte em vez do motor. Por isso o sensor vai direto na carcaça, sobre uma base curta e grossa.</p>
         </div>
       </div>
 
@@ -331,13 +395,153 @@
       <div class="tabpanel" role="tabpanel" id="materia-eletricidade" aria-labelledby="tab-eletricidade" tabindex="0">
         <div class="tp-head">
           <h3 class="tp-title">Eletricidade e <span class="red">Análise de Circuitos</span></h3>
-          <p class="tp-q">Antes de o código funcionar, o circuito precisa estar certo: tensão certa em cada módulo, corrente que a fonte aguenta e um barramento de dados em nível lógico válido.</p>
-          <ul class="chips"><li>Lei de Ohm</li><li>Leis de Kirchhoff</li><li>Associação em paralelo</li><li>Divisor de tensão</li><li>Superposição</li><li>Potenciômetro</li><li>Potência elétrica</li><li>Multímetro</li></ul>
+          <p class="tp-q">Antes de o código funcionar, o circuito precisa estar certo: tensão certa em cada módulo, corrente que a fonte aguenta e um barramento de dados em nível lógico válido. Tudo isso se resolve com as leis da matéria e um multímetro.</p>
+          <ul class="chips"><li>Lei de Ohm</li><li>Lei dos nós (Kirchhoff)</li><li>Lei das malhas (Kirchhoff)</li><li>Associação em paralelo</li><li>Divisor de tensão</li><li>Superposição</li><li>Thévenin</li><li>Potenciômetro</li><li>Potência elétrica</li><li>Multímetro</li></ul>
         </div>
 
         <div class="block">
           <div class="block-head">
             <span class="block-n">A</span>
+            <div><h4>Simulação do circuito que montamos</h4><p>Este é o esquema do protótipo: USB, Arduino Uno, GY-521, LCD com módulo I²C e o botão em D3. Escolha um ponto para medir com o multímetro virtual e mude a situação do circuito. Para cada leitura aparece a conta que explica o número.</p></div>
+          </div>
+
+          <div class="circ">
+            <div class="circ-board">
+              <svg id="circSvg" viewBox="0 0 960 430" role="img" aria-label="Esquema elétrico do protótipo com USB, Arduino, GY-521, LCD e botão">
+                <defs>
+                  <marker id="arrowC" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+                </defs>
+                <!-- blocos -->
+                <g class="c-box">
+                  <rect x="20" y="170" width="90" height="120" rx="10"/>
+                  <rect x="170" y="100" width="160" height="250" rx="12"/>
+                  <rect x="450" y="90" width="190" height="270" rx="12"/>
+                  <rect x="680" y="90" width="240" height="270" rx="12"/>
+                </g>
+                <g class="c-title">
+                  <text x="65" y="222" text-anchor="middle">USB</text>
+                  <text x="65" y="246" text-anchor="middle" class="c-sub">5 V · 500 mA</text>
+                  <text x="182" y="132">Arduino Uno</text>
+                  <text x="462" y="345">GY-521 · 0x68</text>
+                  <text x="692" y="345">LCD 16x2 + PCF8574 · 0x27</text>
+                </g>
+                <!-- trilhas e fios -->
+                <g class="c-wire">
+                  <path id="w5" d="M130 60 H910"/>
+                  <path id="wg" d="M130 390 H910"/>
+                  <path id="wsda" d="M330 205 H910"/>
+                  <path id="wscl" d="M330 245 H910"/>
+                  <path id="wusbp" d="M110 195 H130 V60"/>
+                  <path id="wusbn" d="M110 265 H130 V390"/>
+                  <path id="wa5" d="M210 60 V100"/>
+                  <path id="wag" d="M210 350 V390"/>
+                  <path id="wapu" class="c-int" d="M250 150 V255 l6 2.5 l-12 5 l12 5 l-12 5 l12 5 l-12 5 l6 2.5 V300 H330"/>
+                  <path id="wb1" d="M330 300 H400 V318"/>
+                  <path id="wb2" d="M400 345 V390"/>
+                  <path id="wgv" d="M480 60 V130"/>
+                  <path id="w33" d="M535 145 H620"/>
+                  <path id="rg1" d="M590 145 V160 l6 2.5 l-12 5 l12 5 l-12 5 l12 5 l-12 5 l6 2.5 V205"/>
+                  <path id="rg2" d="M620 145 V170 l6 2.5 l-12 5 l12 5 l-12 5 l12 5 l-12 5 l6 2.5 V245"/>
+                  <path id="wmsda" d="M500 205 V280"/>
+                  <path id="wmscl" d="M525 245 V280"/>
+                  <path id="wgg" d="M545 315 H610 V390"/>
+                  <path id="wlv" d="M720 60 V120 H870"/>
+                  <path id="rl1" d="M840 120 V140 l6 2.5 l-12 5 l12 5 l-12 5 l12 5 l-12 5 l6 2.5 V205"/>
+                  <path id="rl2" d="M870 120 V155 l6 2.5 l-12 5 l12 5 l-12 5 l12 5 l-12 5 l6 2.5 V245"/>
+                  <path id="wbl" d="M760 120 V138 M760 156 V166 l6 2.5 l-12 5 l12 5 l-12 5 l12 5 l-12 5 l6 2.5 V271 M760 299 V390"/>
+                  <path id="wlg" d="M720 330 V390"/>
+                </g>
+                <!-- componentes -->
+                <g class="c-part">
+                  <rect x="465" y="130" width="70" height="30" rx="5"/>
+                  <rect x="465" y="280" width="80" height="45" rx="5"/>
+                  <path d="M748 138 h24 l-12 18 z M748 156 h24" class="c-led"/>
+                  <circle cx="760" cy="285" r="14"/>
+                  <path d="M754 277 v16 M754 282 l8 -7 M754 288 l8 7" />
+                  <rect x="790" y="272" width="110" height="42" rx="5" class="c-screen" id="cScreen"/>
+                  <circle cx="400" cy="318" r="3.5"/><circle cx="400" cy="345" r="3.5"/>
+                  <path id="cBtnLever" d="M400 318 L420 340"/>
+                  <path d="M408 330 h18" class="c-thin"/>
+                </g>
+                <g class="c-label">
+                  <text x="500" y="150" text-anchor="middle">REG 3,3 V</text>
+                  <text x="505" y="307" text-anchor="middle">MPU-6050</text>
+                  <text x="548" y="139">3,3 V</text>
+                  <text x="576" y="183" text-anchor="end">2,2 kΩ</text>
+                  <text x="826" y="168" text-anchor="end">4,7 kΩ</text>
+                  <text x="742" y="146" text-anchor="end">luz de</text><text x="742" y="160" text-anchor="end">fundo</text>
+                  <text x="845" y="298" text-anchor="middle" class="c-scr" id="cScrTxt">SENTINELA</text>
+                  <text x="244" y="285" text-anchor="end">pull-up</text>
+                  <text x="244" y="299" text-anchor="end">≈ 35 kΩ</text>
+                  <text x="322" y="200" text-anchor="end">A4</text>
+                  <text x="322" y="240" text-anchor="end">A5</text>
+                  <text x="322" y="295" text-anchor="end">D3</text>
+                  <text x="216" y="116">5V</text>
+                  <text x="216" y="345">GND</text>
+                  <text x="430" y="318">botão</text>
+                  <text x="140" y="52" class="c-rail">+5 V</text>
+                  <text x="140" y="410" class="c-rail">GND</text>
+                  <text x="905" y="199" text-anchor="end" class="c-rail">SDA</text>
+                  <text x="905" y="239" text-anchor="end" class="c-rail">SCL</text>
+                </g>
+                <g class="c-dot">
+                  <circle cx="210" cy="60" r="4"/><circle cx="480" cy="60" r="4"/><circle cx="720" cy="60" r="4"/>
+                  <circle cx="210" cy="390" r="4"/><circle cx="400" cy="390" r="4"/><circle cx="610" cy="390" r="4"/><circle cx="720" cy="390" r="4"/><circle cx="760" cy="390" r="4"/>
+                  <circle cx="500" cy="205" r="4"/><circle cx="590" cy="205" r="4"/><circle cx="840" cy="205" r="4"/>
+                  <circle cx="525" cy="245" r="4"/><circle cx="620" cy="245" r="4"/><circle cx="870" cy="245" r="4"/>
+                  <circle cx="590" cy="145" r="4"/><circle cx="760" cy="120" r="4"/><circle cx="840" cy="120" r="4"/>
+                </g>
+                <!-- defeito -->
+                <g id="cFault" class="c-fault" hidden>
+                  <path d="M828 193 l24 24 M852 193 l-24 24"/>
+                  <path d="M708 352 l24 24 M732 352 l-24 24"/>
+                  <text x="800" y="384" text-anchor="middle">GND ↔ SDA trocados</text>
+                </g>
+                <!-- instrumentos -->
+                <g id="cMeter"></g>
+              </svg>
+            </div>
+
+            <div class="circ-side">
+              <div class="dmm" aria-live="polite">
+                <div class="dmm-top"><span>Multímetro</span><span class="dmm-mode mono" id="dmmMode">V ⎓</span></div>
+                <div class="dmm-screen"><span class="mono" id="dmmVal">5,00</span><small class="mono" id="dmmUnit">V</small></div>
+                <p class="dmm-how" id="dmmHow">em paralelo</p>
+              </div>
+
+              <div>
+              <p class="panel-label">Medir</p>
+              <div class="pick" role="radiogroup" aria-label="Ponto de medição">
+                <button type="button" role="radio" data-m="v5" aria-checked="true">Tensão no 5V</button>
+                <button type="button" role="radio" data-m="v33">Saída 3,3 V</button>
+                <button type="button" role="radio" data-m="vsda">Tensão em SDA</button>
+                <button type="button" role="radio" data-m="vd3">Tensão em D3</button>
+                <button type="button" role="radio" data-m="iusb">Corrente da USB</button>
+                <button type="button" role="radio" data-m="ilcd">Corrente do LCD</button>
+                <button type="button" role="radio" data-m="ipin">Corrente no pino SDA</button>
+                <button type="button" role="radio" data-m="ibtn">Corrente do botão</button>
+              </div>
+              </div>
+
+              <div>
+              <p class="panel-label">Situação</p>
+              <div class="sw">
+                <label><input type="checkbox" id="sBtn"> Botão D3 apertado</label>
+                <label><input type="checkbox" id="sBl" checked> Luz de fundo do LCD ligada</label>
+                <label><input type="checkbox" id="sLow"> GY-521 puxando SDA para 0 (bit 0)</label>
+                <label class="sw-bad"><input type="checkbox" id="sFault"> Defeito real: GND e SDA do LCD trocados</label>
+              </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="circ-explain" id="circExplain"></div>
+          <p class="fine">Valores típicos de datasheet para as correntes e os resistores, a mesma convenção do resto da página. Os valores medidos no nosso protótipo foram a tensão de ~3,8 V em A4/A5, os 0,9 V em SDA no defeito e os endereços 0x27 e 0x68 achados na varredura.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <span class="block-n">B</span>
             <div><h4>Alimentação em paralelo</h4><p>A porta USB dá 5 V ao Arduino, e o pino 5V alimenta os dois módulos. Eles estão em <b>paralelo</b>: todos recebem a mesma tensão. Pela <b>Lei dos Nós de Kirchhoff</b>, a corrente que sai da fonte é a soma das correntes de cada ramo.</p></div>
           </div>
           <div class="power">
@@ -359,11 +563,16 @@
               <p class="fine">Uma porta USB 2.0 fornece até 500 mA, então sobra folga. Os valores de corrente são típicos de datasheet, não medidos no nosso protótipo.</p>
             </div>
           </div>
+          <div class="cols3 law">
+            <div class="mini"><h5>Ohm</h5><p class="mono eqline">V = R · I</p><p>Aparece em todo ramo resistivo: no botão, nos pull-ups e no resistor que limita a corrente da luz de fundo.</p></div>
+            <div class="mini"><h5>Nós</h5><p class="mono eqline">Σ I que entra = Σ I que sai</p><p>No nó do 5V, a corrente da USB se divide entre Arduino, LCD e GY-521. No nó de SDA, as correntes dos dois pull-ups se somam no pino que puxa a linha para 0.</p></div>
+            <div class="mini"><h5>Malhas</h5><p class="mono eqline">Σ V numa volta = 0</p><p>Na malha do botão: 5 V − R<sub>int</sub>·I − V<sub>botão</sub> = 0. Com o botão fechado, V<sub>botão</sub> = 0 e toda a tensão fica no resistor interno.</p></div>
+          </div>
         </div>
 
         <div class="block">
           <div class="block-head">
-            <span class="block-n">B</span>
+            <span class="block-n">C</span>
             <div><h4>A tensão da linha de dados</h4><p>No barramento I²C, os módulos só puxam a linha para 0 V. Quem a leva para "1" são resistores de <b>pull-up</b>. Cada módulo tem os seus, e cada um vai para uma tensão diferente: o LCD para 5 V, e o GY-521 para os 3,3 V do regulador dele. Por <b>superposição</b> (ou divisor de tensão entre as duas fontes), a linha em repouso fica entre as duas.</p></div>
           </div>
           <div class="i2c">
@@ -381,17 +590,45 @@
               <p class="vread"><span class="mono" id="vOut">3,84 V</span><small id="vState">nível lógico 1 válido</small></p>
             </div>
           </div>
-          <p class="fine">O modelo usa resistores típicos desses módulos e explica bem os ~3,8 V que medimos com o multímetro em A4 e A5. O mínimo de 3,5 V é 0,7 × 5 V, o nível "1" exigido pelo I²C do Arduino.</p>
+          <div class="thev">
+            <div><small>Equivalente de Thévenin · R<sub>th</sub> = R₁ ∥ R₂</small><b class="mono" id="thR">1,50 kΩ</b></div>
+            <div><small>V<sub>th</sub> (tensão em repouso)</small><b class="mono" id="thV">3,84 V</b></div>
+            <div><small>Corrente que vai do 5 V para o 3,3 V em repouso</small><b class="mono" id="thBack">0,25 mA</b></div>
+            <div><small>Corrente no pino ao puxar para 0 · 5/R₁ + 3,3/R₂</small><b class="mono" id="thSink">2,56 mA</b><em id="thSinkOk">dentro dos 3 mA do I²C</em></div>
+          </div>
+          <p class="fine">O modelo usa resistores típicos desses módulos e explica bem os ~3,8 V que medimos com o multímetro em A4 e A5. O mínimo de 3,5 V é 0,7 × 5 V, o nível "1" exigido pelo I²C do Arduino. O Thévenin mostra o outro lado: pull-ups menores deixam a linha mais forte, mas o pino que puxa para 0 precisa aguentar mais corrente. O I²C padrão garante só 3 mA.</p>
           <div class="story">
             <p class="panel-label">Defeito real que a análise resolveu</p>
-            <p>No começo, nada aparecia na tela e a USB chegou a desconectar. Medindo com o multímetro (tensão se mede em paralelo), a linha SDA estava em <b class="mono">0,9 V</b>, muito abaixo dos 3,5 V. Os fios GND e SDA do LCD estavam trocados, o que puxava a linha para baixo e travava o barramento inteiro. Depois de corrigir, a varredura encontrou o LCD em <b class="mono">0x27</b> e o sensor em <b class="mono">0x68</b>.</p>
+            <p>No começo, nada aparecia na tela e a USB chegou a desconectar. Medindo com o multímetro (tensão se mede em paralelo), a linha SDA estava em <b class="mono">0,9 V</b>, muito abaixo dos 3,5 V. Os fios GND e SDA do LCD estavam trocados, o que puxava a linha para baixo e travava o barramento inteiro. Depois de corrigir, a varredura encontrou o LCD em <b class="mono">0x27</b> e o sensor em <b class="mono">0x68</b>. Dá para reproduzir na simulação do bloco A.</p>
           </div>
         </div>
 
         <div class="block">
           <div class="block-head">
-            <span class="block-n">C</span>
-            <div><h4>Ligações e componentes resistivos</h4><p>Os dois módulos dividem os mesmos quatro fios.</p></div>
+            <span class="block-n">D</span>
+            <div><h4>O potenciômetro do contraste</h4><p>O trimpot azul nas costas do LCD é um <b>divisor de tensão ajustável</b>: as duas pontas vão em 5 V e GND, e o cursor entrega ao pino V0 do display uma fração dessa tensão. Gire e veja a tela.</p></div>
+          </div>
+          <div class="pot">
+            <div class="pot-ctl">
+              <label class="slider"><span>Posição do cursor <b class="mono" id="potOut">12%</b></span><input type="range" id="pot" min="0" max="100" step="1" value="12"></label>
+              <div class="eq-grid">
+                <div><small>R de cima (cursor → 5 V)</small><b class="mono" id="potRa">8,8 kΩ</b></div>
+                <div><small>R de baixo (cursor → GND)</small><b class="mono" id="potRb">1,2 kΩ</b></div>
+              </div>
+              <p class="formula-sm mono">V0 = 5 V · R<sub>baixo</sub> / (R<sub>cima</sub> + R<sub>baixo</sub>) = <span id="potV">0,60 V</span></p>
+            </div>
+            <div class="pot-lcd">
+              <div class="lcd" data-lcd="pot" role="img" aria-label="LCD simulado mostrando o efeito do contraste"></div>
+              <p class="pot-state" id="potState">contraste bom</p>
+            </div>
+          </div>
+          <p class="fine">Trimpot de 10 kΩ, valor comum nesses módulos. A faixa “boa” é aproximada: em geral, V0 perto de 0 V acende todos os quadrados e V0 alto apaga os caracteres.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <span class="block-n">E</span>
+            <div><h4>Ligações e uso do multímetro</h4><p>Os dois módulos dividem os mesmos quatro fios.</p></div>
           </div>
           <div class="wiring">
             <div class="table-wrap">
@@ -407,8 +644,10 @@
               </table>
             </div>
             <ul class="ticks ink">
-              <li><b>Potenciômetro do contraste:</b> o trimpot azul nas costas do LCD é um divisor de tensão ajustável. Ele define a tensão do pino de contraste. Errado, a tela fica toda apagada ou toda com quadrados.</li>
-              <li><b>Botão "estabilizar" (em desenvolvimento):</b> liga D3 ao GND, sem resistor externo. O Arduino usa o pull-up interno (20 a 50 kΩ): solto, o pino lê 5 V; apertado, lê 0 V. A corrente é de só ≈ 5 V / 35 kΩ ≈ 0,14 mA.</li>
+              <li><b>Tensão, em paralelo:</b> as pontas vão nos dois pontos do circuito, sem abrir nada. Foi assim que achamos os 0,9 V em SDA.</li>
+              <li><b>Corrente, em série:</b> é preciso abrir o ramo e passar a corrente por dentro do multímetro, com a ponta vermelha na entrada de mA.</li>
+              <li><b>Continuidade, com tudo desligado:</b> confirma se cada fio liga o pino certo. Teria mostrado de cara que GND e SDA estavam trocados.</li>
+              <li><b>Botão "estabilizar":</b> liga D3 ao GND, sem resistor externo. O Arduino usa o pull-up interno (20 a 50 kΩ): solto, o pino lê 5 V; apertado, lê 0 V e passa só ≈ 5 V / 35 kΩ ≈ 0,14 mA.</li>
             </ul>
           </div>
         </div>
@@ -463,7 +702,7 @@
       <div class="tabpanel" role="tabpanel" id="materia-calculo" aria-labelledby="tab-calculo" tabindex="0">
         <div class="tp-head">
           <h3 class="tp-title">Cálculo <span class="red">Aplicado</span></h3>
-          <p class="tp-q">A vibração de um motor girando a 500 rpm pode ser descrita por uma onda senoidal. Se a amplitude ou a frequência mudam em relação a esse padrão, o motor está funcionando de forma anormal.</p>
+          <p class="tp-q">A vibração de um motor pode ser descrita por uma onda senoidal. Se a amplitude ou a frequência mudam em relação ao padrão daquele motor, ele está funcionando de forma anormal. No banner e nesta aba usamos 500 rpm como exemplo.</p>
           <ul class="chips"><li>Funções trigonométricas</li><li>Análise gráfica</li><li>Derivadas</li><li>Aplicações gráficas da derivada</li><li>Integrais indefinidas</li><li>Integrais definidas</li></ul>
         </div>
 
@@ -480,12 +719,29 @@
             <div><small>Período T = 1 / f</small><b class="mono" id="cT">0,120 s</b></div>
           </div>
           <p class="fine">A é a amplitude da vibração e x é o tempo em segundos. Domínio: x ≥ 0, enquanto o motor está ligado. Imagem: [−A, A].</p>
+
+          <div class="callout">
+            <p class="panel-label">Atenção · 500 rpm é só um exemplo</p>
+            <p>Escolhemos 500 rpm para o gráfico ficar legível: em 1 segundo cabem 8 ondas, dá para contar cada uma. <b>Não existe uma rotação “normal” para todos os motores.</b> Ela depende do modelo, principalmente do número de polos e da frequência da rede. A rotação síncrona é n = 120·f / p; o motor de indução gira um pouco abaixo dela por causa do escorregamento.</p>
+            <div class="table-wrap dark">
+              <table class="calc">
+                <thead><tr><th>Motor de indução, rede de 60 Hz</th><th>Rotação síncrona</th><th>Real típica (com escorregamento)</th><th>Frequência 1×</th></tr></thead>
+                <tbody>
+                  <tr><td>2 polos</td><td class="mono">3600 rpm</td><td class="mono">≈ 3500 rpm</td><td class="mono">≈ 58 Hz</td></tr>
+                  <tr class="hl"><td>4 polos (o mais comum na indústria)</td><td class="mono">1800 rpm</td><td class="mono">≈ 1750 rpm</td><td class="mono">≈ 29 Hz</td></tr>
+                  <tr><td>6 polos</td><td class="mono">1200 rpm</td><td class="mono">≈ 1150 rpm</td><td class="mono">≈ 19 Hz</td></tr>
+                  <tr><td>8 polos</td><td class="mono">900 rpm</td><td class="mono">≈ 870 rpm</td><td class="mono">≈ 14,5 Hz</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="fine">O padrão de cada motor é a rotação da placa dele, e não 500 rpm. A conta é a mesma: basta trocar 500 pela rotação real em eq1(x). No gráfico abaixo, o botão “Motor de 4 polos” mostra como fica a curva em 1750 rpm.</p>
+          </div>
         </div>
 
         <div class="block">
           <div class="block-head">
             <span class="block-n">B</span>
-            <div><h4>Simulação do gráfico</h4><p>Ao abrir, o gráfico é o da Figura 2 do banner (A = 1 e 500 rpm). Mexa na amplitude e na rotação: a curva tracejada é o padrão do motor bom, e a diferença entre as duas é o que indica um defeito.</p></div>
+            <div><h4>Simulação do gráfico</h4><p>Ao abrir, o gráfico é o da Figura 2 do banner (A = 1 e 500 rpm, o exemplo). Mexa na amplitude e na rotação: a curva tracejada é o padrão do motor de exemplo, e a diferença entre as duas é o que indica um defeito.</p></div>
           </div>
           <div class="graph">
             <div class="graph-top">
@@ -493,6 +749,7 @@
                 <button type="button" data-preset="padrao">Padrão</button>
                 <button type="button" data-preset="desbal">Desbalanceado (A = 2)</button>
                 <button type="button" data-preset="rot">Rotação alterada (750 rpm)</button>
+                <button type="button" data-preset="real">Motor de 4 polos (1750 rpm)</button>
               </div>
               <div class="toggles">
                 <label><input type="checkbox" id="tgBase" checked> Padrão</label>
@@ -503,13 +760,13 @@
             <div class="graph-canvas"><canvas id="calcGraph" aria-label="Gráfico da função eq1(x) no tempo"></canvas></div>
             <div class="graph-legend">
               <span class="lg lg-a">eq1(x) = A·sen(ωx)</span>
-              <span class="lg lg-b">padrão: A = 1 e 500 rpm</span>
+              <span class="lg lg-b">padrão do exemplo: A = 1 e 500 rpm</span>
               <span class="lg lg-d" id="lgD" hidden>derivada ÷ ω: A·cos(ωx)</span>
               <span class="lg lg-i" id="lgI" hidden>integral × ω: −A·cos(ωx)</span>
             </div>
             <div class="graph-ctl">
               <label class="slider"><span>Amplitude A <b class="mono" id="aOut">1,0</b></span><input type="range" id="gA" min="0.2" max="3" step="0.1" value="1"></label>
-              <label class="slider"><span>Rotação <b class="mono" id="rpmOut">500 rpm</b></span><input type="range" id="gRpm" min="100" max="1500" step="10" value="500"></label>
+              <label class="slider"><span>Rotação <b class="mono" id="rpmOut">500 rpm</b></span><input type="range" id="gRpm" min="100" max="3600" step="10" value="500"></label>
               <label class="slider"><span>Janela de tempo <b class="mono" id="winOut">0 a 1,0 s</b></span><input type="range" id="gWin" min="0.1" max="2" step="0.05" value="1"></label>
             </div>
             <p class="graph-verdict" id="gVerdict"></p>
@@ -532,7 +789,7 @@
         <div class="block">
           <div class="block-head">
             <span class="block-n">D</span>
-            <div><h4>Da função ao diagnóstico</h4><p>A norma ISO 20816-1 avalia a máquina pela velocidade RMS. Invertendo as contas acima, dá para saber que aceleração de pico corresponde a cada limite num motor de 500 rpm: a<sub>pico</sub> = v<sub>RMS</sub> · √2 · ω.</p></div>
+            <div><h4>Da função ao diagnóstico</h4><p>A norma ISO 20816-1 avalia a máquina pela velocidade RMS. Invertendo as contas acima, dá para saber que aceleração de pico corresponde a cada limite: a<sub>pico</sub> = v<sub>RMS</sub> · √2 · ω. Como ω depende da rotação, a resposta muda de motor para motor. Abaixo, o exemplo de 500 rpm ao lado de um motor de 4 polos típico.</p></div>
           </div>
           <div class="iso">
             <div class="iso-bar">
@@ -544,15 +801,15 @@
             <div class="iso-scale mono"><span style="left:8.9%">0,71</span><span style="left:22.5%">1,8</span><span style="left:56.25%">4,5</span><span style="left:100%">mm/s</span></div>
             <div class="table-wrap dark">
               <table class="calc">
-                <thead><tr><th>Limite de zona (máquinas pequenas)</th><th>v<sub>RMS</sub></th><th>a<sub>pico</sub> a 500 rpm</th></tr></thead>
+                <thead><tr><th>Limite de zona (máquinas pequenas)</th><th>v<sub>RMS</sub></th><th>a<sub>pico</sub> · exemplo 500 rpm</th><th>a<sub>pico</sub> · 4 polos 1750 rpm</th></tr></thead>
                 <tbody>
-                  <tr><td>A/B · bom → aceitável</td><td class="mono">0,71 mm/s</td><td class="mono">≈ 5 mg</td></tr>
-                  <tr><td>B/C · aceitável → insatisfatório</td><td class="mono">1,8 mm/s</td><td class="mono">≈ 14 mg</td></tr>
-                  <tr><td>C/D · insatisfatório → inaceitável</td><td class="mono">4,5 mm/s</td><td class="mono">≈ 34 mg</td></tr>
+                  <tr><td>A/B · bom → aceitável</td><td class="mono">0,71 mm/s</td><td class="mono">≈ 5 mg</td><td class="mono">≈ 19 mg</td></tr>
+                  <tr><td>B/C · aceitável → insatisfatório</td><td class="mono">1,8 mm/s</td><td class="mono">≈ 14 mg</td><td class="mono">≈ 48 mg</td></tr>
+                  <tr><td>C/D · insatisfatório → inaceitável</td><td class="mono">4,5 mm/s</td><td class="mono">≈ 34 mg</td><td class="mono">≈ 119 mg</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="fine">Conclusão do cálculo: em 500 rpm, até o limite mais grave é só ≈ 34 mg de pico, perto do ruído de 15 mg que o código descarta e cerca de um nível da barra (o fundo de escala é 500 mg). Por isso um dos próximos passos é ajustar a faixa de medição.</p>
+            <p class="fine">Conclusão do cálculo: com a mesma velocidade de vibração, quanto mais rápido o motor, maior a aceleração que o sensor enxerga. No exemplo de 500 rpm, até o limite mais grave é só ≈ 34 mg de pico, perto do ruído de 15 mg que o código descarta. Num motor de 4 polos o mesmo limite dá ≈ 119 mg, cerca de 3 a 4 níveis da barra (o fundo de escala é 500 mg). Nos dois casos a escala atual é grossa para ver as zonas A e B, por isso um dos próximos passos é ajustar a faixa de medição para a rotação do motor monitorado.</p>
           </div>
         </div>
       </div>
@@ -574,9 +831,9 @@
             <li><span class="m-tag">Problema</span><p>Falhas inesperadas de motores causam paradas não planejadas e manutenção corretiva cara. A vibração anormal é um dos primeiros sinais de defeito.</p></li>
             <li><span class="m-tag">Hipótese</span><p>Um dispositivo de baixo custo com acelerômetro e display consegue detectar e mostrar a intensidade da vibração nos três eixos.</p></li>
             <li><span class="m-tag">Objetivo</span><p>Construir um protótipo que analisa vibrações anormais e exibe a intensidade do movimento em X, Y e Z, como base para a manutenção preditiva.</p></li>
-            <li><span class="m-tag">Método</span><p>Pesquisa da demanda e da norma, escolha do sensor, teste inicial com o SW-420, montagem do GY-521 + LCD no Arduino, calibração com o sensor parado (leitura de 0 mg), modelagem das caixas em CAD e ensaio em bancada.</p></li>
-            <li><span class="m-tag">Resultados</span><p>O protótipo foi construído com GY-521, LCD 16x2 e Arduino Uno. O display mostra a intensidade de cada eixo por barras de quadrados. Ele respondeu a movimentos aplicados manualmente, validando a leitura e a exibição. Ainda não foram feitos ensaios num motor real.</p></li>
-            <li><span class="m-tag">Conclusão</span><p>O objetivo de medir e exibir a intensidade do movimento nos três eixos foi atingido em bancada, sem motor.</p></li>
+            <li><span class="m-tag">Método</span><p>Pesquisa da demanda e da norma, escolha do sensor, teste inicial com o SW-420, montagem do GY-521 + LCD no Arduino, calibração com o sensor parado (leitura de 0 mg), modelagem das caixas em CAD, ensaio em bancada com movimento manual e, depois, ensaios controlados num motor real do laboratório.</p></li>
+            <li><span class="m-tag">Resultados</span><p>O protótipo foi construído com GY-521, LCD 16x2 e Arduino Uno. O display mostra a intensidade de cada eixo por barras de quadrados. Primeiro ele respondeu a movimentos aplicados à mão, em bancada. Depois foi testado num motor real do laboratório, em ensaios controlados que aparecem no vídeo.</p></li>
+            <li><span class="m-tag">Conclusão</span><p>O objetivo de medir e exibir a intensidade do movimento nos três eixos foi atingido, primeiro em bancada e depois num motor real, em laboratório.</p></li>
           </ol>
         </div>
 
@@ -599,8 +856,8 @@
           </div>
           <div class="next">
             <ul class="ticks">
-              <li><b>Ampliar a faixa de medição.</b> Em 500 rpm, o limite grave da norma é só ≈ 34 mg, perto do ruído que o código descarta.</li>
-              <li><b>Testar num motor real</b>, com o sensor fixado na carcaça e repetição das medidas.</li>
+              <li><b>Ampliar a faixa de medição.</b> No exemplo de 500 rpm, o limite grave da norma é só ≈ 34 mg, perto do ruído que o código descarta. Num motor de 4 polos (≈ 1750 rpm) ele sobe para ≈ 119 mg. A escala tem de ser ajustada para a rotação real de cada motor.</li>
+              <li><b>Ensaio no motor real: feito.</b> O protótipo já foi testado em laboratório, em ensaios controlados (estão no vídeo). O próximo passo é repetir cada condição várias vezes (motor normal, com desbalanceamento, com o sensor mal fixado) e registrar os números, não só a tela.</li>
               <li><b>Definir limites de alerta</b> para vibração anormal, convertendo de mg para velocidade RMS em mm/s.</li>
               <li><b>Botão "estabilizar"</b>, em desenvolvimento: grava a vibração normal do motor como padrão e mostra só o que passar dela.</li>
             </ul>
@@ -625,19 +882,19 @@
   <section class="sec" id="resultados">
     <header class="sec-head reveal">
       <p class="kicker">Resultados e conclusão</p>
-      <h2>Funcionou <span class="red">em bancada</span></h2>
+      <h2>Funcionou <span class="red">no motor</span></h2>
       <span class="sec-num">05 / 06</span>
     </header>
     <div class="results">
       <div class="res-main reveal">
         <p class="big-p">Foi construído um protótipo com acelerômetro GY-521, display LCD 16x2 e Arduino Uno. O display mostra a intensidade do movimento de cada eixo por barras de quadrados, que se preenchem conforme a movimentação aumenta.</p>
-        <p>O protótipo respondeu a movimentos aplicados manualmente, validando a leitura e a exibição. O objetivo de medir e exibir a intensidade do movimento nos três eixos foi atingido em bancada, sem o uso de um motor.</p>
+        <p>Primeiro o protótipo respondeu a movimentos aplicados à mão, em bancada, validando a leitura e a exibição. Depois foi levado a um motor real do laboratório e testado em ensaios controlados, que aparecem no vídeo do topo da página. O objetivo de medir e exibir a intensidade do movimento nos três eixos foi atingido.</p>
       </div>
       <div class="res-next reveal">
         <p class="panel-label">Próximos passos</p>
         <ol>
           <li>Ampliar a faixa de medição</li>
-          <li>Testar o protótipo num motor real</li>
+          <li>Repetir os ensaios no motor e registrar as medidas</li>
           <li>Definir limites de alerta para vibração anormal</li>
         </ol>
       </div>
